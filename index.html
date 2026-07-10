@@ -4,60 +4,299 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>自己紹介</title>
+    <title>Profile / Self Introduction</title>
     <style>
-      body {
-        font-family: Arial, sans-serif;
-        background-color: #f5f7fb;
-        color: #333;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
+      :root {
+        --bg: #07111f;
+        --text: #0f172a;
+        --muted: #64748b;
+        --accent: #2563eb;
+        --accent-soft: #eff6ff;
+        --border: rgba(148, 163, 184, 0.2);
       }
 
-      .card {
-        background: white;
-        padding: 32px;
-        border-radius: 16px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-        width: 90%;
-        max-width: 480px;
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        font-family: "Inter", "Noto Sans JP", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(37, 99, 235, 0.18), transparent 28%),
+          linear-gradient(135deg, #eff6ff 0%, #f8fafc 45%, #eef2ff 100%);
+      }
+
+      .page {
+        width: min(100%, 1100px);
+        display: grid;
+        gap: 24px;
+      }
+
+      .hero,
+      .panel {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 28px;
+        box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+      }
+
+      .hero {
+        padding: clamp(24px, 3vw, 40px);
+      }
+
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        background: var(--accent-soft);
+        color: var(--accent);
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-bottom: 16px;
       }
 
       h1 {
-        margin-top: 0;
-        font-size: 28px;
+        margin: 0 0 12px;
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+        line-height: 1.15;
       }
 
-      p {
-        font-size: 16px;
+      .role {
+        margin: 0 0 12px;
+        font-size: 1.1rem;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .intro {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 1rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        padding: 11px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), #4f46e5);
+        color: white;
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+      }
+
+      .btn-secondary {
+        color: var(--text);
+        background: #f8fafc;
+        border: 1px solid var(--border);
+      }
+
+      .profile-card {
+        background: linear-gradient(145deg, #0f172a, #1e3a8a);
+        color: white;
+        padding: 24px;
+        border-radius: 24px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+
+      .avatar {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 2rem;
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.16);
+        margin-bottom: 16px;
+      }
+
+      .profile-card h2 {
+        margin: 0 0 8px;
+        font-size: 1.3rem;
+      }
+
+      .profile-card p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.6;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .stat {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 12px;
+        border-radius: 16px;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.05rem;
+        margin-bottom: 4px;
+      }
+
+      .panel {
+        padding: 24px;
+      }
+
+      .panel-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .info-block {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 16px;
+      }
+
+      .info-block h3 {
+        margin: 0 0 10px;
+        font-size: 1rem;
+      }
+
+      .info-block p,
+      .info-block li {
+        margin: 0;
+        color: var(--muted);
         line-height: 1.7;
       }
 
-      a {
-        color: #1d4ed8;
-        text-decoration: none;
+      .info-block ul {
+        margin: 0;
+        padding-left: 18px;
       }
 
-      a:hover {
-        text-decoration: underline;
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .socials a {
+        text-decoration: none;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      @media (max-width: 780px) {
+        .hero-inner,
+        .panel-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="card">
-      <h1>自己紹介</h1>
-      <p><strong>名前：</strong>〇〇 〇〇</p>
-      <p><strong>職業：</strong>△△</p>
-      <p><strong>好きなこと：</strong>〇〇、△△、□□</p>
-      <p>
-        <strong>SNSリンク：</strong>
-        <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X</a>
-      </p>
-      <p><strong>一言メッセージ：</strong>「AIで仕事を変えたい」</p>
-    </div>
+    <main class="page">
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <span class="eyebrow">Product-minded Creative</span>
+            <h1>AIとデザインで、価値のある体験をつくる</h1>
+            <p class="role">Frontend Developer / UI Designer</p>
+            <p class="intro">
+              使いやすさと美しさを両立させることを大切にしています。
+              企画・デザイン・実装を一貫して考え、ユーザーにとって自然な体験を届けます。
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHubを見る</a>
+              <a class="btn btn-secondary" href="https://x.com/" target="_blank" rel="noopener noreferrer">Xでつながる</a>
+            </div>
+          </div>
+
+          <div class="profile-card">
+            <div class="avatar">A</div>
+            <h2>About Me</h2>
+            <p>名前：〇〇 〇〇</p>
+            <p>職業：フロントエンド開発・UIデザイン</p>
+            <p>好きなこと：ユーザー体験、AI活用、クリエイティブ制作</p>
+
+            <div class="stats">
+              <div class="stat">
+                <strong>5+</strong>
+                <span>years experience</span>
+              </div>
+              <div class="stat">
+                <strong>20+</strong>
+                <span>projects</span>
+              </div>
+              <div class="stat">
+                <strong>100%</strong>
+                <span>passion</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-grid">
+          <div class="info-block">
+            <h3>強み</h3>
+            <ul>
+              <li>直感的でわかりやすいUI設計</li>
+              <li>レスポンシブ対応とパフォーマンス最適化</li>
+              <li>AIツールを活用した開発効率化</li>
+            </ul>
+          </div>
+          <div class="info-block">
+            <h3>一言メッセージ</h3>
+            <p>「技術は道具。人にとって価値ある体験を届けることが、最大の成果です。」</p>
+            <div class="socials">
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   </body>
 </html>
